@@ -1,0 +1,18 @@
+class Solution:
+    def calPoints(self, operations: List[str]) -> int:
+
+        stack = []
+        for i in operations:
+            if i == '+':
+                top = stack.pop()
+                new = top + stack[-1]
+                stack.append(top)
+                stack.append(new)
+                
+            elif i == 'D':
+                stack.append(stack[-1]*2)
+            elif i == 'C':
+                stack.pop()
+            else:
+                stack.append(int(i))
+        return sum(stack)
